@@ -1,0 +1,11 @@
+// locale.h
+
+LC_ALL i32 = 0
+LC_COLLATE i32 = 1
+LC_CTYPE i32 = 2
+LC_MONETARY i32 = 3
+LC_NUMERIC i32 = 4
+LC_TIME i32 = 5
+
+proto setlocale(category i32, locale char[]) char[]
+proto localeconv() i8[]
