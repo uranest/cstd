@@ -1,0 +1,114 @@
+// Windows CRT + Winsock2 — only compiled when os == "windows".
+// Call WSAStartup once before any socket use.
+
+@if os == "windows":
+    // --- CRT file / process ---
+    O_RDONLY i32 = 0
+    O_WRONLY i32 = 1
+    O_RDWR i32 = 2
+    O_APPEND i32 = 8
+    O_CREAT i32 = 256
+    O_TRUNC i32 = 512
+    O_EXCL i32 = 1024
+    O_BINARY i32 = 32768
+
+    STDIN_FILENO i32 = 0
+    STDOUT_FILENO i32 = 1
+    STDERR_FILENO i32 = 2
+
+    proto _open(path char[], flags i32, ...) i32
+    proto _close(fd i32) i32
+    proto _read(fd i32, buf char[], len u32) i32
+    proto _write(fd i32, buf char[], len u32) i32
+    proto _lseeki64(fd i32, offset i64, whence i32) i64
+    proto _chsize_s(fd i32, size i64) i32
+    proto _commit(fd i32) i32
+    proto _dup(fd i32) i32
+    proto _dup2(oldfd i32, newfd i32) i32
+    proto _pipe(fds i32[], size u32, textmode i32) i32
+    proto _isatty(fd i32) i32
+    proto _getcwd(buf char[], size i32) char[]
+    proto _chdir(path char[]) i32
+    proto _unlink(path char[]) i32
+    proto _rmdir(path char[]) i32
+    proto _mkdir(path char[]) i32
+    proto _access(path char[], mode i32) i32
+    proto _getpid() i32
+    proto _sleep(ms u32) void
+
+    // --- Winsock2 ---
+    AF_UNSPEC i32 = 0
+    AF_INET i32 = 2
+    AF_INET6 i32 = 23
+    SOCK_STREAM i32 = 1
+    SOCK_DGRAM i32 = 2
+    SOCK_RAW i32 = 3
+    SOL_SOCKET i32 = 65535
+    SO_REUSEADDR i32 = 4
+    SO_KEEPALIVE i32 = 8
+    IPPROTO_TCP i32 = 6
+    IPPROTO_UDP i32 = 17
+    SD_RECEIVE i32 = 0
+    SD_SEND i32 = 1
+    SD_BOTH i32 = 2
+    INADDR_ANY u32 = 0
+
+    WSADESCRIPTION_LEN i32 = 256
+    WSASYS_STATUS_LEN i32 = 128
+
+    struct WSAData:
+        wVersion u16
+        wHighVersion u16
+        szDescription i8[]
+        szSystemStatus i8[]
+        iMaxSockets u16
+        iMaxUdpDg u16
+        lpVendorInfo char[]
+
+    struct in_addr:
+        s_addr u32
+
+    struct sockaddr_in:
+        sin_family u16
+        sin_port u16
+        sin_addr in_addr
+        sin_zero i64
+
+    struct addrinfo:
+        ai_flags i32
+        ai_family i32
+        ai_socktype i32
+        ai_protocol i32
+        ai_addrlen u64
+        ai_canonname char[]
+        ai_addr i8[]
+        ai_next i8[]
+
+    proto WSAStartup(version u16, data &WSAData) i32
+    proto WSACleanup() i32
+    proto WSAGetLastError() i32
+
+    proto socket(domain i32, type i32, protocol i32) u64
+    proto closesocket(s u64) i32
+    proto bind(s u64, addr &sockaddr_in, addrlen i32) i32
+    proto listen(s u64, backlog i32) i32
+    proto accept(s u64, addr &sockaddr_in, addrlen &i32) u64
+    proto connect(s u64, addr &sockaddr_in, addrlen i32) i32
+    proto shutdown(s u64, how i32) i32
+    proto setsockopt(s u64, level i32, name i32, value &i32, size i32) i32
+    proto send(s u64, buf char[], len i32, flags i32) i32
+    proto recv(s u64, buf char[], len i32, flags i32) i32
+    proto htons(value u16) u16
+    proto ntohs(value u16) u16
+    proto htonl(value u32) u32
+    proto ntohl(value u32) u32
+    proto inet_pton(family i32, text char[], dst &in_addr) i32
+    proto inet_ntop(family i32, src &in_addr, dst char[], size u64) char[]
+    proto getaddrinfo(node char[], service char[], hints &addrinfo, res &i8[]) i32
+    proto freeaddrinfo(res i8[]) void
+
+    // --- dynamic load ---
+    proto LoadLibraryA(name char[]) i8[]
+    proto GetProcAddress(module i8[], name char[]) i8[]
+    proto FreeLibrary(module i8[]) i32
+@end

@@ -1,0 +1,13 @@
+// dlfcn.h
+
+@if os != "windows":
+    RTLD_LAZY i32 = 1
+    RTLD_NOW i32 = 2
+    RTLD_GLOBAL i32 = 256
+    RTLD_LOCAL i32 = 0
+
+    proto dlopen(path char[], flags i32) i8[]
+    proto dlsym(handle i8[], symbol char[]) i8[]
+    proto dlclose(handle i8[]) i32
+    proto dlerror() char[]
+@end
