@@ -1,0 +1,36 @@
+// string.h — size_t arguments are u64
+
+proto strlen(text char[]) u64
+proto strnlen(text char[], max u64) u64
+proto strcmp(a char[], b char[]) i32
+proto strncmp(a char[], b char[], n u64) i32
+proto strcpy(dst char[], src char[]) char[]
+proto strncpy(dst char[], src char[], n u64) char[]
+proto strcat(dst char[], src char[]) char[]
+proto strncat(dst char[], src char[], n u64) char[]
+proto strdup(text char[]) char[]
+proto strndup(text char[], n u64) char[]
+proto strchr(text char[], c i32) char[]
+proto strrchr(text char[], c i32) char[]
+proto strstr(text char[], needle char[]) char[]
+proto strspn(text char[], accept char[]) u64
+proto strcspn(text char[], reject char[]) u64
+proto strpbrk(text char[], accept char[]) char[]
+proto strtok(text char[], delim char[]) char[]
+
+@if os != "windows":
+    proto strcasecmp(a char[], b char[]) i32
+    proto strncasecmp(a char[], b char[], n u64) i32
+    proto strsignal(sig i32) char[]
+@else:
+    proto _stricmp(a char[], b char[]) i32
+    proto _strnicmp(a char[], b char[], n u64) i32
+
+proto memchr(ptr i8[], c i32, n u64) i8[]
+proto memcmp(a i8[], b i8[], n u64) i32
+proto memcpy(dst i8[], src i8[], n u64) i8[]
+proto memmove(dst i8[], src i8[], n u64) i8[]
+proto memset(ptr i8[], value i32, n u64) i8[]
+
+@if os != "windows":
+    proto bzero(ptr i8[], n u64) void

@@ -1,0 +1,45 @@
+// stdlib.h — size_t is u64
+
+EXIT_SUCCESS i32 = 0
+EXIT_FAILURE i32 = 1
+RAND_MAX i32 = 2147483647
+
+proto malloc(size u64) i8[]
+proto calloc(count u64, size u64) i8[]
+proto realloc(ptr i8[], size u64) i8[]
+proto free(ptr i8[]) void
+
+@if os != "macos":
+    proto aligned_alloc(alignment u64, size u64) i8[]
+
+proto exit(code i32) void
+proto abort() void
+proto atexit(callback i8[]) i32
+proto system(command char[]) i32
+proto getenv(name char[]) char[]
+
+@if os == "windows":
+    proto _putenv(envstring char[]) i32
+@else:
+    proto setenv(name char[], value char[], overwrite i32) i32
+    proto unsetenv(name char[]) i32
+
+proto rand() i32
+proto srand(seed u32) void
+proto abs(n i32) i32
+proto labs(n i64) i64
+proto llabs(n i64) i64
+
+proto atoi(text char[]) i32
+proto atol(text char[]) i64
+proto atoll(text char[]) i64
+proto atof(text char[]) f64
+proto strtol(text char[], end i8[], base i32) i64
+proto strtoul(text char[], end i8[], base i32) u64
+proto strtoll(text char[], end i8[], base i32) i64
+proto strtoull(text char[], end i8[], base i32) u64
+proto strtod(text char[], end i8[]) f64
+proto strtof(text char[], end i8[]) f32
+
+proto qsort(base i8[], count u64, size u64, cmp i8[]) void
+proto bsearch(key i8[], base i8[], count u64, size u64, cmp i8[]) i8[]

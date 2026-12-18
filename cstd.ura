@@ -1,0 +1,39 @@
+// uranest/cstd — every C library symbol ura code may call.
+// One package, one mod. Other ura libs depend on this via ura.lock.
+//
+//     use "@/cstd"
+//     cstd::dprintf(1, "hi\n")
+//
+// Protos keep the bare C link name. Layout mirrors C headers under cstd/.
+// OS-only bits sit behind @if os == "linux" | "macos" | "windows".
+
+@if os == "windows":
+    link "ws2_32"
+@else:
+    link "m"
+
+mod cstd:
+    use "./cstd/limits"
+    use "./cstd/float"
+    use "./cstd/errno"
+    use "./cstd/ctype"
+    use "./cstd/string"
+    use "./cstd/stdlib"
+    use "./cstd/stdio"
+    use "./cstd/math"
+    use "./cstd/time"
+    use "./cstd/locale"
+    use "./cstd/setjmp"
+    use "./cstd/signal"
+    use "./cstd/wchar"
+    use "./cstd/unistd"
+    use "./cstd/fcntl"
+    use "./cstd/stat"
+    use "./cstd/dirent"
+    use "./cstd/socket"
+    use "./cstd/netdb"
+    use "./cstd/pthread"
+    use "./cstd/dlfcn"
+    use "./cstd/mman"
+    use "./cstd/wait"
+    use "./cstd/windows"

@@ -1,0 +1,25 @@
+// netdb.h — getaddrinfo family
+
+@if os != "windows":
+    AI_PASSIVE i32 = 1
+    AI_CANONNAME i32 = 2
+    AI_NUMERICHOST i32 = 4
+    AI_NUMERICSERV i32 = 1024
+
+    NI_NUMERICHOST i32 = 1
+    NI_NUMERICSERV i32 = 2
+
+    struct addrinfo:
+        ai_flags i32
+        ai_family i32
+        ai_socktype i32
+        ai_protocol i32
+        ai_addrlen u64
+        ai_addr i8[]
+        ai_canonname char[]
+        ai_next i8[]
+
+    proto getaddrinfo(node char[], service char[], hints &addrinfo, res &i8[]) i32
+    proto freeaddrinfo(res i8[]) void
+    proto gai_strerror(code i32) char[]
+    proto getnameinfo(addr &sockaddr_in, addrlen i32, host char[], hostlen u64, serv char[], servlen u64, flags i32) i32
