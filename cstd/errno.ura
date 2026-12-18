@@ -6,6 +6,7 @@
     proto __error() &i32
 @else:
     proto __errno_location() &i32
+@end
 
 fn errno() i32:
     @if os == "windows":
@@ -14,6 +15,7 @@ fn errno() i32:
         return __error()
     @else:
         return __errno_location()
+    @end
 
 proto strerror(code i32) char[]
 
@@ -91,3 +93,4 @@ ERANGE i32 = 34
     ETIMEDOUT i32 = 110
     ECONNREFUSED i32 = 111
     EHOSTUNREACH i32 = 113
+@end

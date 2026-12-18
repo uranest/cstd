@@ -40,6 +40,7 @@
             st_reserved0 i64
             st_reserved1 i64
             st_reserved2 i64
+        @end
 
     S_IFMT i32 = 61440
     S_IFSOCK i32 = 49152
@@ -65,3 +66,4 @@
     proto fchmod(fd i32, mode i32) i32
     proto umask(mask i32) i32
     proto mkfifo(path char[], mode i32) i32
+@end

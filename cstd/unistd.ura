@@ -46,3 +46,4 @@
     proto usleep(microseconds u32) i32
     proto gethostname(name char[], len u64) i32
     proto getpagesize() i32
+@end

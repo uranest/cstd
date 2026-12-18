@@ -23,6 +23,7 @@
         O_DIRECTORY i32 = 65536
         O_CLOEXEC i32 = 524288
         AT_FDCWD i32 = -100
+    @end
 
     F_DUPFD i32 = 0
     F_GETFD i32 = 1
@@ -35,3 +36,4 @@
     proto openat(dirfd i32, path char[], flags i32, ...) i32
     proto creat(path char[], mode i32) i32
     proto fcntl(fd i32, cmd i32, ...) i32
+@end

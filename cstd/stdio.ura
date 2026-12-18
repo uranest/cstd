@@ -49,3 +49,4 @@ proto sscanf(buffer char[], format char[], ...) i32
     proto dprintf(fd i32, format char[], ...) i32
 @else:
     proto _snprintf(buffer char[], size u64, format char[], ...) i32
+@end

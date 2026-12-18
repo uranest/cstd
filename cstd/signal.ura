@@ -32,9 +32,12 @@ SIGTERM i32 = 15
         SIGSTOP i32 = 19
         SIGTSTP i32 = 20
         SIGWINCH i32 = 28
+    @end
+@end
 
 proto raise(sig i32) i32
 proto signal(sig i32, handler i8[]) i8[]
 
 @if os != "windows":
     proto kill(pid i32, sig i32) i32
+@end

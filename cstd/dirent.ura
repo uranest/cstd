@@ -22,6 +22,7 @@
             d_off i64
             d_reclen u16
             d_type u8
+        @end
 
     proto opendir(path char[]) i8[]
     proto closedir(dir i8[]) i32
@@ -29,3 +30,4 @@
     proto rewinddir(dir i8[]) void
     proto seekdir(dir i8[], loc i64) void
     proto telldir(dir i8[]) i64
+@end

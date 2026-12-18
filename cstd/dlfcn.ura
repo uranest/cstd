@@ -10,3 +10,4 @@
     proto dlsym(handle i8[], symbol char[]) i8[]
     proto dlclose(handle i8[]) i32
     proto dlerror() char[]
+@end

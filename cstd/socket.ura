@@ -9,6 +9,7 @@
         AF_INET6 i32 = 30
     @else:
         AF_INET6 i32 = 10
+    @end
 
     SOCK_STREAM i32 = 1
     SOCK_DGRAM i32 = 2
@@ -26,6 +27,7 @@
         SO_KEEPALIVE i32 = 9
         SO_RCVTIMEO i32 = 20
         SO_SNDTIMEO i32 = 21
+    @end
 
     IPPROTO_TCP i32 = 6
     IPPROTO_UDP i32 = 17
@@ -52,6 +54,7 @@
             sin_family u8
         @else:
             sin_family u16
+        @end
         sin_port u16
         sin_addr in_addr
         sin_zero i64
@@ -84,3 +87,4 @@
 
     proto poll(fds pollfd[], count i32, timeout i32) i32
     proto select(nfds i32, readfds i8[], writefds i8[], exceptfds i8[], timeout &timeval) i32
+@end

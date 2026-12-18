@@ -7,8 +7,9 @@
     PTHREAD_MUTEX_RECURSIVE i32 = 1
 
     proto pthread_create(thread i8[], attr i8[], start i8[], arg i8[]) i32
-    proto pthread_join(thread i8[], value_ptr &i8[]) i32
-    proto pthread_detach(thread i8[]) i32
+    // pthread_t is passed by value on join/detach (u64 on LP64)
+    proto pthread_join(thread u64, value_ptr i8[]) i32
+    proto pthread_detach(thread u64) i32
     proto pthread_exit(value i8[]) void
     proto pthread_self() u64
     proto pthread_equal(a u64, b u64) i32
@@ -31,3 +32,4 @@
     proto pthread_key_delete(key u32) i32
     proto pthread_setspecific(key u32, value i8[]) i32
     proto pthread_getspecific(key u32) i8[]
+@end

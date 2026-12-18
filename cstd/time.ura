@@ -7,6 +7,7 @@ CLOCK_REALTIME i32 = 0
     CLOCK_MONOTONIC i32 = 1
 @else:
     CLOCK_MONOTONIC i32 = 1
+@end
 
 struct timespec:
     tv_sec i64
@@ -29,6 +30,7 @@ struct tm:
     @if os != "windows":
         tm_gmtoff i64
         tm_zone char[]
+    @end
 
 proto time(out &i64) i64
 proto clock() i64
@@ -46,3 +48,4 @@ proto strftime(buffer char[], size u64, format char[], date &tm) u64
     proto clock_gettime(clock i32, out &timespec) i32
     proto nanosleep(wait &timespec, left &timespec) i32
     proto gettimeofday(out &timeval, zone i8[]) i32
+@end

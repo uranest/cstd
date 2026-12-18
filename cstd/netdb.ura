@@ -23,3 +23,4 @@
     proto freeaddrinfo(res i8[]) void
     proto gai_strerror(code i32) char[]
     proto getnameinfo(addr &sockaddr_in, addrlen i32, host char[], hostlen u64, serv char[], servlen u64, flags i32) i32
+@end

@@ -11,6 +11,7 @@ proto free(ptr i8[]) void
 
 @if os != "macos":
     proto aligned_alloc(alignment u64, size u64) i8[]
+@end
 
 proto exit(code i32) void
 proto abort() void
@@ -23,6 +24,7 @@ proto getenv(name char[]) char[]
 @else:
     proto setenv(name char[], value char[], overwrite i32) i32
     proto unsetenv(name char[]) i32
+@end
 
 proto rand() i32
 proto srand(seed u32) void
