@@ -1,0 +1,16 @@
+// Windows getaddrinfo — only compiled when os == "windows".
+
+@if os == "windows":
+    struct addrinfo:
+        ai_flags i32
+        ai_family i32
+        ai_socktype i32
+        ai_protocol i32
+        ai_addrlen u64
+        ai_canonname char[]
+        ai_addr i8[]
+        ai_next i8[]
+
+    proto getaddrinfo(node char[], service char[], hints &addrinfo, res &i8[]) i32
+    proto freeaddrinfo(res i8[]) void
+@end

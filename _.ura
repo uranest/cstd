@@ -1,0 +1,20 @@
+// uranest/cstd — every C library symbol ura code may call.
+// One package, one mod. Other ura libs depend on this via ura.lock.
+// math.h lives here: cstd::sin, cstd::sqrt, cstd::PI.
+//
+//     use "@/cstd"
+//     cstd::dprintf(1, "hi\n")
+//
+// Protos keep the bare C link name.
+// OS-only bits sit behind @if os == "linux" | "macos" | "windows".
+
+@if os == "windows":
+    link "ws2_32"
+@else:
+    link "m"
+@end
+
+mod cstd:
+    use "./iso"
+    use "./unix"
+    use "./windows"

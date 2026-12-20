@@ -1,0 +1,7 @@
+// Windows dynamic load — only compiled when os == "windows".
+
+@if os == "windows":
+    proto LoadLibraryA(name char[]) i8[]
+    proto GetProcAddress(module i8[], name char[]) i8[]
+    proto FreeLibrary(module i8[]) i32
+@end

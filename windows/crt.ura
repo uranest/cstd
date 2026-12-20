@@ -1,0 +1,53 @@
+// Windows CRT — only compiled when os == "windows".
+
+@if os == "windows":
+    O_RDONLY i32 = 0
+    O_WRONLY i32 = 1
+    O_RDWR i32 = 2
+    O_APPEND i32 = 8
+    O_CREAT i32 = 256
+    O_TRUNC i32 = 512
+    O_EXCL i32 = 1024
+    O_BINARY i32 = 32768
+
+    // Same values as POSIX S_IRUSR / S_IWUSR and CRT _S_IREAD / _S_IWRITE.
+    S_IRUSR i32 = 256
+    S_IWUSR i32 = 128
+
+    STDIN_FILENO i32 = 0
+    STDOUT_FILENO i32 = 1
+    STDERR_FILENO i32 = 2
+
+    proto _open(path char[], flags i32, ...) i32
+    proto _close(fd i32) i32
+    proto _read(fd i32, buf char[], len u32) i32
+    proto _write(fd i32, buf char[], len u32) i32
+
+    // Same names and types as the POSIX calls, so libraries do not branch on os.
+    fn open(path char[], flags i32, mode i32) i32:
+        return _open(path, flags | O_BINARY, mode)
+
+    fn read(fd i32, buf char[], len u64) i64:
+        return _read(fd, buf, len as u32) as i64
+
+    fn write(fd i32, buf char[], len u64) i64:
+        return _write(fd, buf, len as u32) as i64
+
+    fn close(fd i32) i32:
+        return _close(fd)
+    proto _lseeki64(fd i32, offset i64, whence i32) i64
+    proto _chsize_s(fd i32, size i64) i32
+    proto _commit(fd i32) i32
+    proto _dup(fd i32) i32
+    proto _dup2(oldfd i32, newfd i32) i32
+    proto _pipe(fds i32[], size u32, textmode i32) i32
+    proto _isatty(fd i32) i32
+    proto _getcwd(buf char[], size i32) char[]
+    proto _chdir(path char[]) i32
+    proto _unlink(path char[]) i32
+    proto _rmdir(path char[]) i32
+    proto _mkdir(path char[]) i32
+    proto _access(path char[], mode i32) i32
+    proto _getpid() i32
+    proto _sleep(ms u32) void
+@end

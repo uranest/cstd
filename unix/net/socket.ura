@@ -1,5 +1,5 @@
 // sys/socket.h, netinet/in.h, arpa/inet.h, poll.h
-// Windows: Winsock2 names in windows.ura (WSAStartup required once).
+// Windows: Winsock2 names in windows/net (WSAStartup required once).
 
 @if os != "windows":
     AF_UNSPEC i32 = 0

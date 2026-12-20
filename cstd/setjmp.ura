@@ -1,4 +1,0 @@
-// setjmp.h — jmp_buf is an opaque buffer (platform size; use i8[256] at call site)
-
-proto setjmp(env i8[]) i32
-proto longjmp(env i8[], value i32) void

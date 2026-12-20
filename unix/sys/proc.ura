@@ -1,3 +1,15 @@
+// sys/wait.h
+
+@if os != "windows":
+    WNOHANG i32 = 1
+    WUNTRACED i32 = 2
+    WCONTINUED i32 = 8
+
+    proto wait(status &i32) i32
+    proto waitpid(pid i32, status &i32, options i32) i32
+    proto waitid(idtype i32, id u32, info i8[], options i32) i32
+@end
+
 // signal.h
 
 SIGINT i32 = 2

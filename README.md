@@ -1,57 +1,76 @@
-# cstd
+<p align="center">
+  <img src="https://img.shields.io/badge/uranest-cstd-2F74E8" alt="uranest/cstd">
+  <img src="https://img.shields.io/badge/version-0.0.1-2F74E8" alt="0.0.1">
+  <img src="https://img.shields.io/badge/os-linux%20%7C%20macos%20%7C%20windows-555" alt="os">
+</p>
 
-One package with the C library symbols Ura may call. Other libs depend on this.
+<h1 align="center">cstd</h1>
 
-```
-  @/core  @/posix  @/sqlite …
-       │
-       ▼
-  ┌──────────────────┐
-  │     @/cstd       │
-  │  printf  malloc  │
-  │  socket  pthread │
-  └──────────────────┘
-       │
-       ▼
-     libc / libm
-```
+<p align="center">
+  All C library <code>proto</code>s for <a href="https://github.com/uranest/ura">ura</a>.<br>
+  ISO C, POSIX, Windows, and <code>libm</code> — one package, called as <code>cstd::name</code>.
+</p>
 
-## Install
+---
 
-```
-ura install cstd
-```
-
-## Call C
+## Use
 
 ```ura
 use "@/cstd"
 
 fn main() i32:
-    cstd::dprintf(1, "hi from C\n")
+    cstd::dprintf(1, "hello from cstd\n")
+    x f64 = cstd::sin(cstd::PI / 2.0)
     return 0
+```
+
+```
+ura.lock
+  dep cstd 0.0.1 https://github.com/uranest/cstd <commit>
+```
+
+```
+ura install
+ura main.ura
+./main
 ```
 
 ## Layout
 
-Mirrors C headers, one file each:
-
 ```
-cstd/
-  stdio.ura    stdlib.ura   string.ura
-  unistd.ura   socket.ura   pthread.ura
-  …
+_.ura                 entry — mod cstd + uses
+iso/
+  base.ura            limits, float, locale, setjmp
+  errno.ura           errno.h
+  text/               ctype, string, wchar
+  lib/                stdio, stdlib, math, time
+unix/
+  fs/                 unistd, fcntl, stat, dirent, mman
+  sys/                wait, signal, pthread, dlfcn
+  net/                socket, netdb
+windows/
+  crt.ura             CRT names when os == windows
+  net/                Winsock
+  load.ura            LoadLibrary
 ```
 
-OS-only pieces sit behind `@if os == "linux"` / `"macos"` / `"windows"`.
+`iso/lib/math.ura` is `math.h`: `sin`, `sqrt`, `PI`, `E`, and the rest of `libm`.
 
-## Notes
+## Rules
 
-- Protos keep the **bare C link name** (`printf`, not a renamed wrapper).
-- Prefer `@/core` `io::` for normal printing; use `cstd::` when you need the raw C API.
-- Prefer `@/posix` for higher-level files / sockets when you can.
+| Do | Don't |
+|---|---|
+| `cstd::malloc(...)` | bare `proto` in core / apps |
+| `cstd::sin(...)` | a separate math package |
+| match real C signedness (`size_t` → `u64`) | invent wrappers here |
+| `@if os` for constants / structs that differ | copy the same proto three times |
 
-## See also
+Wrappers (files, sockets as ura types) belong in other packages — not here.
 
-- [uranest/core](https://github.com/uranest/core)
-- [uranest/posix](https://github.com/uranest/posix)
+## Platforms
+
+| API | linux | macos | windows |
+|---|---|---|---|
+| ISO C (stdio, string, math…) | yes | yes | yes |
+| POSIX (fork, mmap, pthread…) | yes | yes | no — use `windows/` |
+| Winsock / CRT `_open`… | — | — | yes |
