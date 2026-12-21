@@ -46,6 +46,15 @@
     proto usleep(microseconds u32) i32
     proto gethostname(name char[], len u64) i32
     proto getpagesize() i32
+    proto sysconf(name i32) i64
+@end
+
+@if os != "windows":
+    @if os == "macos":
+        SC_NPROCESSORS_ONLN i32 = 58
+    @else:
+        SC_NPROCESSORS_ONLN i32 = 84
+    @end
 @end
 
 // fcntl.h — open / fcntl flags (POSIX; windows uses _open in windows/crt.ura)
