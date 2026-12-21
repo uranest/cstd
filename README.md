@@ -74,3 +74,8 @@ Wrappers (files, sockets as ura types) belong in other packages — not here.
 | ISO C (stdio, string, math…) | yes | yes | yes |
 | POSIX (fork, mmap, pthread…) | yes | yes | no — use `windows/` |
 | Winsock / CRT `_open`… | — | — | yes |
+
+## Examples
+
+This is a reusable library. It stays in [uranest](https://github.com/uranest).
+Apps and demos that use it live on [mohammedhrima](https://github.com/mohammedhrima).
