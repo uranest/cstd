@@ -75,7 +75,10 @@ Wrappers (files, sockets as ura types) belong in other packages — not here.
 | POSIX (fork, mmap, pthread…) | yes | yes | no — use `windows/` |
 | Winsock / CRT `_open`… | — | — | yes |
 
-## Examples
+## Used by
 
-This is a reusable library. It stays in [uranest](https://github.com/uranest).
-Apps and demos that use it live on [mohammedhrima](https://github.com/mohammedhrima).
+This library stays in [uranest](https://github.com/uranest). These apps use it:
+
+- [Atelier](https://github.com/mohammedhrima/booking) — Open studios, held sessions, and notes.
+- [donut](https://github.com/mohammedhrima/donut) — Spinning ASCII donut in the terminal.
+- [chatroom](https://github.com/mohammedhrima/chatroom) — TCP chat: one server, many clients.
