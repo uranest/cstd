@@ -19,6 +19,10 @@ proto atexit(callback i8[]) i32
 proto system(command char[]) i32
 proto getenv(name char[]) char[]
 
+@if os != "windows":
+    proto realpath(path char[], resolved char[]) char[]
+@end
+
 @if os == "windows":
     proto _putenv(envstring char[]) i32
 @else:
