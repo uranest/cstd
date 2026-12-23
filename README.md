@@ -79,9 +79,9 @@ Wrappers (files, sockets as ura types) belong in other packages — not here.
 
 This library stays in [uranest](https://github.com/uranest). These apps use it:
 
-- [Atelier](https://github.com/mohammedhrima/booking) — Open studios, held sessions, and notes.
-- [donut](https://github.com/mohammedhrima/donut) — Spinning ASCII donut in the terminal.
-- [chatroom](https://github.com/mohammedhrima/chatroom) — TCP chat: one server, many clients.
+- [Atelier](https://github.com/mohammedhrima/ura-booking) — Open studios, held sessions, and notes.
+- [donut](https://github.com/mohammedhrima/ura-donut) — Spinning ASCII donut in the terminal.
+- [chatroom](https://github.com/mohammedhrima/ura-chatroom) — TCP chat: one server, many clients.
 
 ## Ura
 
