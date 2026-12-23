@@ -32,6 +32,15 @@
     IPPROTO_TCP i32 = 6
     IPPROTO_UDP i32 = 17
 
+    // send flag: a closed peer gives EPIPE, not a SIGPIPE that stops the process.
+    // macOS has no flag; set SO_NOSIGPIPE on the socket there.
+    @if os == "macos":
+        MSG_NOSIGNAL i32 = 0
+        SO_NOSIGPIPE i32 = 4130
+    @else:
+        MSG_NOSIGNAL i32 = 16384
+    @end
+
     SHUT_RD i32 = 0
     SHUT_WR i32 = 1
     SHUT_RDWR i32 = 2
@@ -69,6 +78,7 @@
     proto listen(fd i32, backlog i32) i32
     proto accept(fd i32, addr &sockaddr_in, addrlen &i32) i32
     proto connect(fd i32, addr &sockaddr_in, addrlen i32) i32
+    proto getpeername(fd i32, addr &sockaddr_in, addrlen &i32) i32
     proto shutdown(fd i32, how i32) i32
     proto setsockopt(fd i32, level i32, name i32, value &i32, size i32) i32
     proto getsockopt(fd i32, level i32, name i32, value &i32, size &i32) i32
