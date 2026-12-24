@@ -1,4 +1,8 @@
 // dirent.h — DIR* is an opaque handle (i8[])
+//
+// C dirent.d_name is inline bytes. Ura String cannot overlay that layout,
+// so the C field stays the first name byte. direntName reads those bytes.
+// Callers convert to String at the Ura boundary.
 
 @if os != "windows":
     DT_UNKNOWN u8 = 0
@@ -17,12 +21,18 @@
             d_reclen u16
             d_namlen u16
             d_type u8
+            d_name char
         @else:
             d_ino u64
             d_off i64
             d_reclen u16
             d_type u8
+            d_name char
         @end
+
+    fn direntName(ent &dirent) i8[]:
+        raw &char = &ent.d_name
+        return raw as i8[]
 
     proto opendir(path char[]) i8[]
     proto closedir(dir i8[]) i32
